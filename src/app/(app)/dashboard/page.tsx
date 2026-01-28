@@ -21,15 +21,15 @@ export default function DashboardPage({
 
   return (
     <div className="flex min-h-screen w-full flex-col items-center bg-background font-body">
-      <main className="flex flex-1 flex-col items-center justify-between w-full max-w-4xl p-4 sm:p-8">
+      <main className="flex flex-1 flex-col items-center justify-center w-full max-w-2xl p-4 sm:p-8">
         {/* Top section */}
-        <div className="w-full text-center">
-            <Avatar className="h-20 w-20 mx-auto mb-4 border-2 border-primary">
+        <div className="w-full text-center mb-12">
+            <Avatar className="h-24 w-24 mx-auto mb-4 border-4 border-primary">
                 <AvatarImage src={avatar?.imageUrl} alt={user} data-ai-hint={avatar?.imageHint} />
                 <AvatarFallback>{user.charAt(0)}</AvatarFallback>
             </Avatar>
-            <h2 className="text-2xl font-semibold mb-2">Welcome back, {user}</h2>
-            <p className="text-muted-foreground mb-6">Ready to connect? Jump back into your conversation.</p>
+            <h2 className="text-3xl font-bold mb-2">Welcome back, {user}</h2>
+            <p className="text-lg text-muted-foreground mb-6">Ready to connect? Jump back into your conversation.</p>
             <Link href={`/chat?user=${user}`}>
                 <Button size="lg" className="gap-2">
                     <MessageSquare />
@@ -39,9 +39,9 @@ export default function DashboardPage({
         </div>
 
         {/* Middle section (countdowns) */}
-        <div className="w-full my-12">
-            <h3 className="text-xl font-semibold mb-4 text-center">Upcoming Deadlines</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="w-full mb-12">
+            <h3 className="text-2xl font-semibold mb-6 text-center">Upcoming Deadlines</h3>
+            <div className="flex flex-col gap-4">
                 {events.map((event) => (
                     <CountdownCard key={event.id} event={event} />
                 ))}

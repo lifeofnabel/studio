@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { type Message, type User } from '@/lib/types';
@@ -46,15 +45,13 @@ export function ChatLayout({ currentUser, otherUser, messages }: ChatLayoutProps
   };
 
   return (
-    <div className="grid h-full min-h-[calc(100vh-4rem)] grid-cols-[300px_1fr]">
+    <div className="grid h-full grid-cols-[300px_1fr]">
       {/* Contact List */}
-      <div className="border-r bg-muted/40">
-        <Card className="h-full rounded-none border-0 border-r">
-          <CardHeader className="p-4">
+      <div className="border-r bg-muted/40 flex flex-col h-full">
+        <div className="p-4 border-b">
             <Input placeholder="Search chats..." />
-          </CardHeader>
-          <CardContent className="p-0">
-            <ScrollArea className="h-[calc(100vh-8rem)]">
+        </div>
+        <ScrollArea className="flex-1">
               <div
                 className="flex cursor-pointer items-center gap-3 p-4 bg-primary/10 border-l-4 border-primary"
               >
@@ -69,13 +66,11 @@ export function ChatLayout({ currentUser, otherUser, messages }: ChatLayoutProps
                   </p>
                 </div>
               </div>
-            </ScrollArea>
-          </CardContent>
-        </Card>
+        </ScrollArea>
       </div>
 
       {/* Message View */}
-      <div className="flex flex-col h-[calc(100vh-4rem)]">
+      <div className="flex flex-col h-full">
         <header className="flex items-center gap-4 border-b p-4">
            <Avatar>
               <AvatarImage src={otherUser.avatarUrl} alt={otherUser.name} />

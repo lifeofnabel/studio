@@ -1,21 +1,22 @@
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCountdown } from '@/hooks/use-countdown';
 import { type Event } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
 
 interface CountdownCardProps {
   event: Event;
 }
 
-function TimeUnit({ value, label }: { value: number, label: string }) {
+function TimeUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="text-4xl md:text-5xl font-bold tabular-nums tracking-tighter">{String(value).padStart(2, '0')}</span>
+      <span className="text-4xl font-bold tabular-nums tracking-tighter">{String(value).padStart(2, '0')}</span>
       <span className="text-xs uppercase text-muted-foreground">{label}</span>
     </div>
-  )
+  );
 }
 
 export function CountdownCard({ event }: CountdownCardProps) {
@@ -28,12 +29,13 @@ export function CountdownCard({ event }: CountdownCardProps) {
   };
 
   return (
-    <Card className={cn("transition-all duration-300", ownerColorClass[event.owner])}>
-      <CardHeader>
-        <CardTitle className="truncate text-lg">{event.title}</CardTitle>
+    <Card className={cn("w-full transition-all duration-300", ownerColorClass[event.owner])}>
+      <CardHeader className="text-center pb-2">
+        <CardTitle className="text-xl">{event.title}</CardTitle>
+        <CardDescription>{format(new Date(event.date), 'PPP')}</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-4 gap-2 text-center">
+        <div className="flex justify-around text-center">
           <TimeUnit value={days} label="Days" />
           <TimeUnit value={hours} label="Hours" />
           <TimeUnit value={minutes} label="Mins" />
