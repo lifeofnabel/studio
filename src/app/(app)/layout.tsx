@@ -28,8 +28,8 @@ function AppContent({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   const navItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: CalendarDays },
     { href: '/chat', label: 'Chat', icon: MessageSquare },
+    { href: '/dashboard', label: 'Dashboard', icon: CalendarDays },
     { href: '/settings', label: 'Settings', icon: Settings },
   ];
 

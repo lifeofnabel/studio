@@ -11,7 +11,7 @@ export default function LoginPage() {
     <div className="relative h-screen w-screen overflow-hidden bg-background">
       <div className="hidden md:block absolute inset-0">
         <div 
-          className="absolute inset-0 bg-her-primary-bg transition-all" 
+          className="absolute inset-0 bg-her-primary-bg/50 transition-all" 
           style={{ clipPath: 'polygon(0 0, 55% 0, 45% 100%, 0 100%)' }}
         >
           {herImage && (
@@ -19,14 +19,14 @@ export default function LoginPage() {
               src={herImage.imageUrl}
               alt={herImage.description}
               fill
-              className="object-cover opacity-10"
+              className="object-cover opacity-20"
               data-ai-hint={herImage.imageHint}
               priority
             />
           )}
         </div>
         <div 
-          className="absolute inset-0 bg-him-primary-bg transition-all" 
+          className="absolute inset-0 bg-him-primary-bg/50 transition-all" 
           style={{ clipPath: 'polygon(55% 0, 100% 0, 100% 100%, 45% 100%)' }}
         >
           {himImage && (
@@ -34,7 +34,7 @@ export default function LoginPage() {
               src={himImage.imageUrl}
               alt={himImage.description}
               fill
-              className="object-cover opacity-10"
+              className="object-cover opacity-20"
               data-ai-hint={himImage.imageHint}
               priority
             />

@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { CountdownCard } from '@/components/dashboard/countdown-card';
-import { mockEvents } from '@/lib/data';
 import { type UserRole } from '@/lib/types';
-import { Sparkles } from 'lucide-react';
+import { ArrowRight, MessageSquare } from 'lucide-react';
 import { SmartFilterSuggestions } from '@/components/dashboard/smart-filter-suggestions';
 
 export default function DashboardPage({
@@ -12,7 +10,6 @@ export default function DashboardPage({
   searchParams: { user: UserRole };
 }) {
   const user = searchParams.user;
-  const events = mockEvents.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
   return (
     <div className="flex h-full min-h-screen flex-col bg-muted/40">
@@ -25,11 +22,19 @@ export default function DashboardPage({
           </Link>
         </div>
       </header>
-      <main className="flex-1 p-4 md:p-8">
-        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {events.map((event) => (
-            <CountdownCard key={event.id} event={event} />
-          ))}
+      <main className="flex flex-1 items-center justify-center p-4 md:p-8">
+        <div className="text-center">
+            <h2 className="text-3xl font-bold mb-4">Welcome, {user}</h2>
+            <p className="text-muted-foreground mb-8">
+                Ready to connect? Jump back into your conversation.
+            </p>
+            <Link href={`/chat?user=${user}`}>
+                <Button size="lg" className="gap-2">
+                    <MessageSquare />
+                    Go to Chat
+                    <ArrowRight />
+                </Button>
+            </Link>
         </div>
       </main>
     </div>
