@@ -27,16 +27,6 @@ function AppContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const navItems = [
-    { href: '/chat', label: 'Chat', icon: MessageSquare },
-    { href: '/dashboard', label: 'Dashboard', icon: CalendarDays },
-    { href: '/settings', label: 'Settings', icon: Settings },
-  ];
-
-  const herAvatar = PlaceHolderImages.find(p => p.id === 'avatar-her');
-  const himAvatar = PlaceHolderImages.find(p => p.id === 'avatar-him');
-  const avatar = user === 'Her' ? herAvatar : himAvatar;
-
   if (!user) {
     // This can happen briefly on client-side navigation.
     // Or if the query param is missing.
@@ -46,6 +36,20 @@ function AppContent({ children }: { children: React.ReactNode }) {
     }, [router]);
     return <div className="flex h-screen w-screen items-center justify-center">Loading...</div>;
   }
+  
+  if (pathname.startsWith('/dashboard')) {
+    return <>{children}</>;
+  }
+
+  const navItems = [
+    { href: '/chat', label: 'Chat', icon: MessageSquare },
+    { href: '/dashboard', label: 'Dashboard', icon: CalendarDays },
+    { href: '/settings', label: 'Settings', icon: Settings },
+  ];
+
+  const herAvatar = PlaceHolderImages.find(p => p.id === 'avatar-her');
+  const himAvatar = PlaceHolderImages.find(p => p.id === 'avatar-him');
+  const avatar = user === 'Her' ? herAvatar : himAvatar;
 
   return (
     <SidebarProvider>
