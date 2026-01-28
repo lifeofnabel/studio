@@ -84,6 +84,16 @@
     --shared-secondary: 265 80% 75%;
   }
 
+  /* Global Themes */
+  .theme-rose { --primary: 346 76% 56%; --ring: 346 76% 56%; }
+  .dark .theme-rose { --primary: 346 82% 70%; --ring: 346 82% 70%; }
+
+  .theme-ocean { --primary: 195 83% 43%; --ring: 195 83% 43%; }
+  .dark .theme-ocean { --primary: 195 75% 60%; --ring: 195 75% 60%; }
+
+  .theme-forest { --primary: 145 63% 32%; --ring: 145 63% 32%; }
+  .dark .theme-forest { --primary: 145 55% 48%; --ring: 145 55% 48%; }
+
   .theme-her {
     --primary: var(--her-primary);
     --ring: var(--her-primary);

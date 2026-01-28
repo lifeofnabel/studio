@@ -1,10 +1,10 @@
 import { NotificationSettings } from '@/components/settings/notification-settings';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { type UserRole } from '@/lib/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import { ThemeSwitcher } from '@/components/settings/theme-switcher';
 
 export default function SettingsPage({ searchParams }: { searchParams: { user: UserRole }}) {
   const user = searchParams.user;
@@ -20,16 +20,7 @@ export default function SettingsPage({ searchParams }: { searchParams: { user: U
       </header>
       <main className="flex-1 p-4 md:p-8">
         <div className="grid gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Appearance</CardTitle>
-              <CardDescription>Customize the look and feel of the chat.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {/* Theme selection can be implemented here */}
-              <p className="text-sm text-muted-foreground">Chat theme selection coming soon.</p>
-            </CardContent>
-          </Card>
+          <ThemeSwitcher />
 
           <NotificationSettings />
 
